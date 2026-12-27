@@ -163,8 +163,9 @@ internal sealed class GlobalRedirectManager(BindingFlags genericRedirSearchFlags
         // Hand ref/out arguments back to the caller
         stackPtr->WriteBackParams(redirInfo.GetParamTypes(funcObj), args, funcObj.IsStatic ? 0 : 1);
 
-        // Marshal result back (if non-void)
-        if (result != null && redirMethod.ReturnType != typeof(void) && RedirectManager.TakesResult(funcObj, redirMethod))
+        // Marshal result back (if non-void). A null is written too: the result may point straight at the
+        // caller's variable, which would otherwise keep its old value.
+        if (redirMethod.ReturnType != typeof(void) && RedirectManager.TakesResult(funcObj, redirMethod))
         {
             MarshalUtil.ToUnmanaged(result, Result, redirMethod.ReturnType);
         }
