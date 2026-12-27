@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.1](https://github.com/XeTrinityz/BmSDK-AK/compare/v0.27.0...v0.27.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* Write a redirect's null result instead of keeping the caller's old value (@XeTrinityz) ([6ef780e](https://github.com/XeTrinityz/BmSDK-AK/commit/6ef780ea5b8f11507c271bba211bba4b684575e2))
+
 ## [0.27.0](https://github.com/XeTrinityz/BmSDK-AK/compare/v0.26.0...v0.27.0) (2026-11-18)
 
 
